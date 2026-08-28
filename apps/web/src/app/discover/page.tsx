@@ -63,8 +63,8 @@ export default function DiscoverPage() {
 
   function exportCSV() {
     if (!result) return;
-    const headers = ["Name", "Title", "Company", "Industry", "Emirate", "Business Phone", "Company Email", "LinkedIn", "Confidence"];
-    const rows = result.people.map((p) => [p.name, p.title ?? "", p.company ?? "", p.industry ?? "", p.emirate ?? "", p.business_phone ?? "", p.company_email ?? "", p.linkedin_url ?? "", String(p.confidence)]);
+    const headers = ["Name", "Title", "Company", "Industry", "Emirate", "Location", "Website", "Business Phone", "Company Email", "LinkedIn", "Confidence"];
+    const rows = result.people.map((p) => [p.name, p.title ?? "", p.company ?? "", p.industry ?? "", p.emirate ?? "", p.location ?? "", p.company_website ?? "", p.business_phone ?? "", p.company_email ?? "", p.linkedin_url ?? "", String(p.confidence)]);
     const csv = [headers, ...rows].map((r) => r.map((c) => `"${c.replace(/"/g, '""')}"`).join(",")).join("\n");
     const blob = new Blob([csv], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
@@ -170,7 +170,10 @@ export default function DiscoverPage() {
                   <th>Name</th>
                   <th>Title</th>
                   <th>Company</th>
+                  <th>Industry</th>
                   <th>Emirate</th>
+                  <th>Location</th>
+                  <th>Website</th>
                   <th>Business Phone</th>
                   <th>Company Email</th>
                   <th>LinkedIn</th>
@@ -186,14 +189,15 @@ export default function DiscoverPage() {
                       </a>
                     </td>
                     <td>{p.title ?? "—"}</td>
+                    <td>{p.company ?? "—"}</td>
+                    <td>{p.industry ?? "—"}</td>
+                    <td>{p.emirate ?? "UAE"}</td>
+                    <td>{p.location ?? "—"}</td>
                     <td>
                       {p.company_website ? (
-                        <a href={p.company_website} target="_blank" rel="noopener noreferrer">{p.company ?? "—"}</a>
-                      ) : (
-                        p.company ?? "—"
-                      )}
+                        <a href={p.company_website} target="_blank" rel="noopener noreferrer">Site</a>
+                      ) : "—"}
                     </td>
-                    <td>{p.emirate ?? "UAE"}</td>
                     <td style={{ fontFamily: "var(--mono)", fontSize: 12 }}>{p.business_phone ?? "—"}</td>
                     <td style={{ fontFamily: "var(--mono)", fontSize: 12 }}>{p.company_email ?? "—"}</td>
                     <td>
