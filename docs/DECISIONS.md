@@ -63,3 +63,13 @@ Status: Proposed | Accepted | Superseded | Deprecated
 - **Reason:** Legal and ethical compliance. The system is for legitimate business research, not surveillance.
 - **Consequences:** Some data will be unavailable and labeled `NOT VERIFIED`. The fetcher respects rate limits and uses an honest user-agent. LinkedIn data is limited to public profiles.
 - **Status:** Accepted
+
+## ADR-0006 — Redesign UI to Cloudflare Classic Light theme
+- **Decision:** Replace the Tavily-inspired dark glassmorphism theme with a Cloudflare Classic Light dashboard aesthetic.
+- **Date:** 2026-08-31
+- **Context:** The previous design used dark backgrounds, purple/blue gradients, and glassmorphism which looked AI-generated. The app is deployed on Cloudflare Pages; aligning the visual identity with Cloudflare's dashboard creates a more professional, trustworthy, and "human-built" appearance.
+- **Options:** (a) keep Tavily dark theme, (b) Cloudflare Modern (dark sidebar + light content), (c) Cloudflare Classic Light (white sidebar, light gray content, orange accents), (d) Cloudflare Full Dark.
+- **Decision:** Cloudflare Classic Light — white sidebar, `#f6f6f6` content background, white cards with subtle borders, Cloudflare orange (`#F38020`) as primary accent, Inter font, small radii (3-6px), subtle shadows. No glassmorphism, no gradients.
+- **Reason:** User explicitly requested restructuring to match Cloudflare's design with a classic light look. The clean, enterprise-grade aesthetic reads as professional front-end work rather than AI output. Aligns with the product's deployment target (Cloudflare Pages).
+- **Consequences:** DESIGN LOCK override — the approved design language changes from "Tavily dark glassmorphism" to "Cloudflare Classic Light". All pages, components, and `globals.css` are refactored. Inline styles in TSX are replaced with proper CSS classes for maintainability. No functional changes — all features, API routes, data flows, and deployment config remain intact. Future agents must preserve the Cloudflare Classic Light design language.
+- **Status:** Accepted

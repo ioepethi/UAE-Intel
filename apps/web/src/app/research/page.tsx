@@ -47,13 +47,17 @@ export default function ResearchPage() {
   return (
     <div>
       <div className="page-header">
-        <h1>Deep Research</h1>
-        <p>In-depth research on a specific person or company with sourced confidence scoring.</p>
+        <div className="page-header-text">
+          <h1>Deep Research</h1>
+          <p>In-depth research on a specific person or company with sourced confidence scoring.</p>
+        </div>
       </div>
 
-      <div className="glass-card">
-        <h2>New Research Request</h2>
-        <p style={{ color: "var(--text-muted)", fontSize: 13, marginBottom: 20 }}>
+      <div className="card">
+        <div className="card-header">
+          <h2>New Research Request</h2>
+        </div>
+        <p className="card-subtitle">
           Public business data only. No auth bypass, no private LinkedIn, no fabricated contacts.
         </p>
         <form onSubmit={handleSubmit}>
@@ -88,7 +92,7 @@ export default function ResearchPage() {
               </select>
             </div>
           </div>
-          <button type="submit" disabled={loading || !name}>
+          <button type="submit" className="btn" disabled={loading || !name}>
             {loading ? (
               <>
                 <span className="loading-dots">
@@ -104,16 +108,20 @@ export default function ResearchPage() {
       </div>
 
       {error && (
-        <div className="card" style={{ borderColor: "var(--error)" }}>
-          <h2 style={{ color: "var(--error)" }}>Error</h2>
-          <p>{error}</p>
+        <div className="alert alert-error">
+          <div>
+            <div className="alert-title">Error</div>
+            {error}
+          </div>
         </div>
       )}
 
       {result && (
         <div className="card">
-          <h2>Report</h2>
-          <div style={{ display: "flex", gap: "12px", marginBottom: "20px" }}>
+          <div className="card-header">
+            <h2>Report</h2>
+          </div>
+          <div className="flex gap-2 mb-4 flex-wrap">
             <span className="badge badge-success">Identity: {result.identity_confidence}%</span>
             <span className="badge badge-muted">{result.contacts_found} contacts</span>
             <span className="badge badge-muted">{result.sources_count} sources</span>

@@ -36,9 +36,18 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
         name={company!.legal_name}
         subtitle={company!.industry}
       />
+
+      <div className="breadcrumb">
+        <Link href="/companies">Companies</Link>
+        <span className="breadcrumb-separator">/</span>
+        <span className="breadcrumb-current">{company!.legal_name}</span>
+      </div>
+
       <div className="page-header">
-        <h1>{company!.legal_name}</h1>
-        <p>{company!.industry ?? "Industry not verified"} · {company!.emirate ?? "Emirate not verified"}</p>
+        <div className="page-header-text">
+          <h1>{company!.legal_name}</h1>
+          <p>{company!.industry ?? "Industry not verified"} · {company!.emirate ?? "Emirate not verified"}</p>
+        </div>
       </div>
 
       <div className="stats-row">
@@ -57,12 +66,12 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
       </div>
 
       {company!.website && (
-        <div className="glass-card" style={{ marginBottom: 20 }}>
-          <a href={company!.website} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 500 }}>
+        <div className="callout">
+          <a href={company!.website} target="_blank" rel="noopener noreferrer" className="td-strong" style={{ textDecoration: "none" }}>
             {company!.website} →
           </a>
           {company!.trading_name && company!.trading_name !== company!.legal_name && (
-            <p style={{ fontSize: 13, color: "var(--text-muted)", marginTop: 8 }}>
+            <p className="text-muted mt-2" style={{ fontSize: "var(--font-size-sm)" }}>
               Trading as: {company!.trading_name}
             </p>
           )}
@@ -71,63 +80,71 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
 
       <div className="grid grid-2">
         <div className="card">
-          <h2>People</h2>
+          <div className="card-header">
+            <h2>People</h2>
+          </div>
           {roles.length === 0 ? (
-            <p style={{ color: "var(--text-muted)" }}>No people recorded.</p>
+            <p className="text-muted">No people recorded.</p>
           ) : (
-            <table>
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Title</th>
-                  <th>Period</th>
-                </tr>
-              </thead>
-              <tbody>
-                {roles.map((r, i) => (
-                  <tr key={i}>
-                    <td>
-                      <Link href={`/persons/${r.person_id}`}>{r.person_name}</Link>
-                    </td>
-                    <td>{r.title}</td>
-                    <td>{r.start_date ?? "?"} — {r.end_date ?? "present"}</td>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Title</th>
+                    <th>Period</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {roles.map((r, i) => (
+                    <tr key={i}>
+                      <td className="td-strong">
+                        <Link href={`/persons/${r.person_id}`}>{r.person_name}</Link>
+                      </td>
+                      <td>{r.title}</td>
+                      <td>{r.start_date ?? "?"} — {r.end_date ?? "present"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </div>
 
         <div className="card">
-          <h2>Company Contacts</h2>
+          <div className="card-header">
+            <h2>Company Contacts</h2>
+          </div>
           {contacts.length === 0 ? (
-            <p style={{ color: "var(--text-muted)" }}>No public contacts discovered.</p>
+            <p className="text-muted">No public contacts discovered.</p>
           ) : (
-            <table>
-              <thead>
-                <tr>
-                  <th>Type</th>
-                  <th>Value</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {contacts.map((c, i) => (
-                  <tr key={i}>
-                    <td>{c.type.replace(/_/g, " ")}</td>
-                    <td style={{ fontFamily: "var(--mono)", fontSize: 13 }}>{c.value}</td>
-                    <td>
-                      <span className="badge badge-muted">{c.verification}</span>
-                    </td>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Value</th>
+                    <th>Status</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {contacts.map((c, i) => (
+                    <tr key={i}>
+                      <td>{c.type.replace(/_/g, " ")}</td>
+                      <td className="td-mono">{c.value}</td>
+                      <td>
+                        <span className="badge badge-muted">{c.verification}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </div>
       </div>
 
-      <div style={{ marginTop: 20 }}>
+      <div className="card-footer" style={{ borderTop: "none", paddingTop: 0, marginTop: 0 }}>
         <a href={`/api/export/company/${id}`} className="btn btn-secondary btn-sm">Export as JSON</a>
       </div>
     </div>

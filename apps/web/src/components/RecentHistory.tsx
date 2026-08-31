@@ -26,7 +26,7 @@ export default function RecentHistory({ filterType }: { filterType?: "person" | 
 
   return (
     <div className="card">
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+      <div className="card-header">
         <h2>Recently Viewed</h2>
         {filtered.length > 0 && (
           <button
@@ -39,28 +39,27 @@ export default function RecentHistory({ filterType }: { filterType?: "person" | 
         )}
       </div>
       {filtered.length === 0 ? (
-        <p style={{ color: "var(--text-muted)", fontSize: 14 }}>
+        <p className="text-muted" style={{ fontSize: "var(--font-size-base)" }}>
           Persons and companies you open will show up here for quick access.
         </p>
       ) : (
-        <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+        <div className="history-list">
           {filtered.map((entry) => (
             <Link
               key={`${entry.type}-${entry.id}`}
               href={entry.type === "person" ? `/persons/${entry.id}` : `/companies/${entry.id}`}
-              className="sidebar-link"
-              style={{ padding: "10px 12px", justifyContent: "space-between" }}
+              className="history-item"
             >
-              <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <span className="history-item-main">
                 <span className={`badge ${entry.type === "person" ? "badge-accent" : "badge-muted"}`}>
                   {entry.type === "person" ? "Person" : "Company"}
                 </span>
-                <span style={{ color: "var(--text)" }}>{entry.name}</span>
+                <span className="history-item-name">{entry.name}</span>
                 {entry.subtitle && (
-                  <span style={{ color: "var(--text-dim)", fontSize: 12 }}>{entry.subtitle}</span>
+                  <span className="history-item-sub">{entry.subtitle}</span>
                 )}
               </span>
-              <span style={{ color: "var(--text-dim)", fontSize: 12 }}>
+              <span className="history-item-time">
                 {new Date(entry.visitedAt).toLocaleString()}
               </span>
             </Link>

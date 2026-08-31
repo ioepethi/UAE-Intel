@@ -32,6 +32,7 @@ export default function Sidebar() {
         className="sidebar-toggle"
         onClick={() => setOpen(!open)}
         aria-label="Toggle sidebar"
+        aria-expanded={open}
       >
         {open ? "✕" : "☰"}
       </button>
@@ -57,6 +58,7 @@ export default function Sidebar() {
                   href={item.href}
                   className={`sidebar-link ${active ? "active" : ""}`}
                   onClick={() => setOpen(false)}
+                  aria-current={active ? "page" : undefined}
                 >
                   <Icon className="icon" />
                   {item.label}
@@ -80,10 +82,8 @@ export default function Sidebar() {
         </div>
 
         <div className="sidebar-footer">
-          <div className="sidebar-link" style={{ cursor: "default" }}>
-            <span style={{ fontSize: 12, color: "var(--text-dim)" }}>
-              Public business data only
-            </span>
+          <div className="sidebar-footer-note">
+            Public business data only
           </div>
         </div>
       </aside>
@@ -155,24 +155,19 @@ function GithubIcon({ className }: { className?: string }) {
   );
 }
 
-/* Logo mark — a radar/lens representing intelligence & discovery */
+/* Logo mark — radar/lens representing intelligence & discovery.
+   Rendered in white on the orange tile. */
 function LogoMark() {
   return (
-    <svg viewBox="0 0 32 32" fill="none" width="20" height="20">
-      <defs>
-        <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#ffffff" />
-          <stop offset="1" stopColor="#c4b5fd" />
-        </linearGradient>
-      </defs>
+    <svg viewBox="0 0 32 32" fill="none" width="18" height="18">
       {/* Outer radar ring */}
-      <circle cx="16" cy="16" r="13" stroke="url(#logo-grad)" strokeWidth="2" opacity="0.4" />
+      <circle cx="16" cy="16" r="12" stroke="#ffffff" strokeWidth="2" opacity="0.5" />
       {/* Inner ring */}
-      <circle cx="16" cy="16" r="8" stroke="url(#logo-grad)" strokeWidth="2" opacity="0.7" />
+      <circle cx="16" cy="16" r="7" stroke="#ffffff" strokeWidth="2" opacity="0.8" />
       {/* Center dot */}
-      <circle cx="16" cy="16" r="3" fill="url(#logo-grad)" />
+      <circle cx="16" cy="16" r="2.5" fill="#ffffff" />
       {/* Radar sweep */}
-      <path d="M16 16 L16 3 A13 13 0 0 1 27.26 9.5 Z" fill="url(#logo-grad)" opacity="0.25" />
+      <path d="M16 16 L16 4 A12 12 0 0 1 26.4 9.5 Z" fill="#ffffff" opacity="0.3" />
     </svg>
   );
 }

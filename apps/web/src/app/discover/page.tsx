@@ -78,14 +78,15 @@ export default function DiscoverPage() {
   return (
     <div>
       <div className="page-header">
-        <h1>Discover</h1>
-        <p>Bulk search engine for UAE executives with public business contacts.</p>
+        <div className="page-header-text">
+          <h1>Discover</h1>
+          <p>Bulk search engine for UAE executives with public business contacts.</p>
+        </div>
       </div>
 
-      {/* Glassmorphism search area */}
-      <div className="search-glass">
-        <h2>Discovery Search Engine</h2>
-        <p className="subtitle">
+      <div className="search-panel">
+        <div className="search-panel-title">Discovery Search Engine</div>
+        <p className="search-panel-subtitle">
           Search for 100+ UAE executives by position, industry, and location. Returns public business contacts only.
         </p>
         <form onSubmit={handleSearch}>
@@ -97,7 +98,7 @@ export default function DiscoverPage() {
               placeholder='e.g. "CEOs of real estate companies in Dubai"'
               required
             />
-            <button type="submit" disabled={loading}>
+            <button type="submit" className="btn" disabled={loading}>
               {loading ? (
                 <>
                   <span className="loading-dots">
@@ -126,44 +127,49 @@ export default function DiscoverPage() {
       </div>
 
       {error && (
-        <div className="card" style={{ borderColor: "var(--error)" }}>
-          <p style={{ color: "var(--error)" }}>{error}</p>
+        <div className="alert alert-error">
+          <div>
+            <div className="alert-title">Search failed</div>
+            {error}
+          </div>
         </div>
       )}
 
       {loading && !result && (
-        <div className="glass-card" style={{ textAlign: "center" }}>
-          <p style={{ color: "var(--text-muted)" }}>
+        <div className="card">
+          <div className="loading-panel">
             <span className="loading-dots" style={{ marginRight: 8 }}>
               <span /> <span /> <span />
             </span>
             Running discovery searches across multiple sources…
-          </p>
+          </div>
         </div>
       )}
 
       {result && (
         <div className="card">
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+          <div className="card-header">
             <h2>Results: {result.total_found} people found</h2>
             <button className="btn btn-secondary btn-sm" onClick={exportCSV} disabled={result.people.length === 0}>
               Export CSV
             </button>
           </div>
-          <p style={{ color: "var(--text-dim)", fontSize: 12, marginBottom: 16, marginTop: -8 }}>
+          <p className="card-subtitle">
             Results are saved to the database in the background — search for them on the{" "}
             <a href="/persons">Persons</a> page in a few seconds.
           </p>
 
           {result.unknowns.length > 0 && (
-            <div style={{ marginBottom: 16, padding: "12px 16px", background: "var(--surface-2)", borderRadius: "var(--radius-sm)", fontSize: 13, color: "var(--text-muted)" }}>
-              {result.unknowns.map((u, i) => (
-                <div key={i}>⚠ {u}</div>
-              ))}
+            <div className="notice">
+              <div className="notice-list">
+                {result.unknowns.map((u, i) => (
+                  <div key={i}>⚠ {u}</div>
+                ))}
+              </div>
             </div>
           )}
 
-          <div style={{ overflowX: "auto" }}>
+          <div className="table-wrap">
             <table>
               <thead>
                 <tr>
@@ -183,7 +189,7 @@ export default function DiscoverPage() {
               <tbody>
                 {result.people.map((p, i) => (
                   <tr key={i}>
-                    <td style={{ fontWeight: 500 }}>
+                    <td className="td-strong">
                       <a href={`/persons?name=${encodeURIComponent(p.name)}`} title="Find in saved Persons">
                         {p.name}
                       </a>
@@ -198,8 +204,8 @@ export default function DiscoverPage() {
                         <a href={p.company_website} target="_blank" rel="noopener noreferrer">Site</a>
                       ) : "—"}
                     </td>
-                    <td style={{ fontFamily: "var(--mono)", fontSize: 12 }}>{p.business_phone ?? "—"}</td>
-                    <td style={{ fontFamily: "var(--mono)", fontSize: 12 }}>{p.company_email ?? "—"}</td>
+                    <td className="td-mono">{p.business_phone ?? "—"}</td>
+                    <td className="td-mono">{p.company_email ?? "—"}</td>
                     <td>
                       {p.linkedin_url ? (
                         <a href={p.linkedin_url} target="_blank" rel="noopener noreferrer">Profile</a>
